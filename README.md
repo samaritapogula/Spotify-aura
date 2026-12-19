@@ -2,7 +2,7 @@
 
 **Making every moment a discovery opportunity.** Spotify Aura is an AI-powered approach to finding meaningful new music. It recommends from your *context* (mood, activity, energy, intent), not only from your listening history.
 
-> Product case study and MVP by **Samarita Pogula**. Live demo: https://spotify-aura-two.vercel.app
+> Product case study and MVP by **Samarita Pogula**. **Live demo: https://spotify-aura-mvp.vercel.app**
 
 ---
 
