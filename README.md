@@ -33,7 +33,7 @@ Spotify asks *"What have you listened to?"* Aura asks *"Who are you right now?"*
 1. Context input      → mood, activity, energy, exploration level, intent, personality, genres, artists to avoid
 2. Aura understanding → builds a unified context profile (sliders nudged by intent/personality)
 3. Aura engine        → context matching · emotional matching · novel-artist discovery · exploration-variance optimisation
-4. Output             → ranked tracks, each with a "why", a tag (Hidden gem / Emerging / Familiar) and Novelty/Diversity/Energy metrics
+4. Output             → ranked tracks, each with a "why", a tag (Familiar / Adjacent / Exploratory) and Novelty/Diversity/Energy metrics
 5. Feedback loop      → likes, saves, skips and "more adventurous / more like this" retune the next session
 ```
 
@@ -52,8 +52,8 @@ Spotify asks *"What have you listened to?"* Aura asks *"Who are you right now?"*
 Requires **Node.js 18+**.
 
 ```bash
-git clone https://github.com/<your-username>/spotify-aura.git
-cd spotify-aura
+git clone https://github.com/samaritapogula/Spotify-aura.git
+cd Spotify-aura
 npm install
 npm run dev        # open http://localhost:5173
 ```
@@ -68,7 +68,7 @@ npm run preview    # serve the production build
 
 ## Deploy
 
-Push to GitHub, then import the repo on [Vercel](https://vercel.com/new). The framework preset is Vite; no settings to change. `vercel.json` already rewrites routes so deep links like `/results` work.
+Live on Vercel at https://spotify-aura-mvp.vercel.app. To deploy your own copy, import the repo on [Vercel](https://vercel.com/new); the framework preset is Vite, no settings to change. `vercel.json` already rewrites routes so deep links like `/results` work.
 
 ## Project structure
 
@@ -93,7 +93,7 @@ src/
 This is an **MVP**. The full Spotify app's integrations (user history, catalog, audio features) can't be plugged in here, so the Aura engine is **rule-based over a 42-track demo catalog** and runs with no API keys. The engine's interface (`context in → ranked, explained tracks out`) is built so that in the full Spotify app the rules can be replaced by the **AI layer** described in the case study: mood detection, context representation, behavioural pattern learning and preference learning over Spotify's real catalog.
 
 **Other MVP limits:**
-- State lives in memory and resets on refresh. Persist it to `localStorage` or a backend for real continuous learning.
+- Preferences and feedback are saved in the browser (`localStorage`), so learning is per device. The full app would store them server-side per user.
 - "Play" opens a Spotify search for the track; there is no in-app playback.
 
 ---
