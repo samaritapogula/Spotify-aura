@@ -168,6 +168,7 @@ const Speech = typeof window !== 'undefined' && (window.SpeechRecognition || win
 
 function Conversation() {
   const { ctx, set } = useAura()
+  const nav = useNavigate()
   const [msgs, setMsgs] = useState([])
   const [text, setText] = useState('')
   const [listening, setListening] = useState(false)
@@ -196,7 +197,7 @@ function Conversation() {
     <div className="msgs">{msgs.map((m, i) => <div key={i} className={'msg ' + m.from}>
       {m.from === 'aura' && <small>AURA</small>}<p>{m.text}</p>
       {m.tracks && <ul>{m.tracks.map(t => <li key={t.title}>{t.title} <span className="muted">· {t.artist}</span></li>)}</ul>}
-      {m.tracks && <a className="link" href="/results" onClick={e => { e.preventDefault(); history.pushState(null, '', '/results'); dispatchEvent(new PopStateEvent('popstate')) }}>See full discovery →</a>}
+      {m.tracks && <button className="link" onClick={() => nav('/results')}>See full discovery →</button>}
     </div>)}<div ref={end} /></div>
     <button className={'mic' + (listening ? ' live' : '')} aria-label={listening ? 'Listening' : 'Speak your request'} onClick={mic}>🎙</button>
     <form className="composer" onSubmit={e => { e.preventDefault(); send(text) }}>
