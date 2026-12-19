@@ -7,10 +7,17 @@ import './styles.css'
 const Ctx = createContext(null)
 const useAura = () => useContext(Ctx)
 const BLANK = { moods: [], activity: undefined, energy: 50, exploration: 50, intents: [], personality: [], genres: [], avoid: [] }
+const NOFB = { liked: [], skipped: [], saved: [] }
+
+// Persist context + feedback so the learning loop survives a refresh.
+const load = (k, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem(k)) } } catch { return d } }
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 
 function Provider({ children }) {
-  const [ctx, setCtx] = useState(BLANK)
-  const [feedback, setFeedback] = useState({ liked: [], skipped: [], saved: [] })
+  const [ctx, setCtx] = useState(() => load('aura.ctx', BLANK))
+  const [feedback, setFeedback] = useState(() => load('aura.feedback', NOFB))
+  useEffect(() => save('aura.ctx', ctx), [ctx])
+  useEffect(() => save('aura.feedback', feedback), [feedback])
   const set = patch => setCtx(c => ({ ...c, ...patch }))
   return <Ctx.Provider value={{ ctx, set, setCtx, feedback, setFeedback }}>{children}</Ctx.Provider>
 }
@@ -81,7 +88,7 @@ function Home() {
 }
 
 function Context() {
-  const { ctx, set, setCtx } = useAura()
+  const { ctx, set, setCtx, setFeedback } = useAura()
   const [busy, go] = useDiscover()
   const [artist, setArtist] = useState('')
   const addArtist = () => { const a = artist.trim(); if (a && !ctx.avoid.includes(a) && ctx.avoid.length < 10) set({ avoid: [...ctx.avoid, a] }); setArtist('') }
@@ -107,7 +114,7 @@ function Context() {
         <button key={a} className="chip" aria-label={`Remove ${a}`} onClick={() => set({ avoid: ctx.avoid.filter(x => x !== a) })}>{a} ✕</button>)}</div>}
     </Section>
     <button className="btn" disabled={busy} onClick={go}>{busy ? 'Discovering...' : 'Start Discovery'}</button>
-    <button className="link center" onClick={() => setCtx(BLANK)}>Reset all preferences</button>
+    <button className="link center" onClick={() => { setCtx(BLANK); setFeedback(NOFB) }}>Reset all preferences</button>
   </section>
 }
 
